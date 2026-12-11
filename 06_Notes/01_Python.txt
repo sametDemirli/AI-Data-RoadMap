@@ -63,7 +63,7 @@ Mantıksal:      and  or  not        (C++'taki && || ! yerine)
   is  -> aynı nesne mi? (bellekte aynı yer)
   a = [1, 2]; b = [1, 2]
   a == b   -> True   (değerler aynı)
-  a is b   -> False  (iki ayrı liste)
+  a is b   -> False  (iki ayrı liste) (a is b aslında id(a)==id(b) id bellek adresi gibi düşünebilirsin)
   Kural: None kontrolünde "is" kullanılır -> if x is None:
 
 
@@ -315,7 +315,6 @@ Sık hatalar:
   python -m venv .venv
   requirements.txt -> projenin ihtiyaç duyduğu paketlerin listesi
   pip install -r requirements.txt
-  (Kulüp projendeki run.bat tam olarak bunu yapıyor.)
 
 [○] if __name__ == "__main__":
   Dosya doğrudan çalıştırılırsa bu blok çalışır; başka dosyadan

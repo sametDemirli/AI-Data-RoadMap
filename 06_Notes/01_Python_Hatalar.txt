@@ -126,3 +126,24 @@ FONKSİYONLAR
     DERS:    Sonucu görüp "evet öyle olur" demek kolay.
              Önceden doğru tahmin etmek anladığımı kanıtlar.
  
+ ------------------------------------------------------------
+HATA YÖNETİMİ
+------------------------------------------------------------
+21) En sona çıplak except: ekledim.
+    NEDEN:   Her hatayı yakalar; benim kod hatalarımı (pritn -> NameError)
+             ve Ctrl+C'yi (KeyboardInterrupt) bile yutar.
+    DOĞRUSU: Beklenen hataları ismiyle yakala.
+             Genel yakalama gerekiyorsa hatayı GÖSTEREREK yakala:
+             except Exception as e:
+                 print("Beklenmeyen hata:", type(e).__name__, e)
+
+22) except bloğunun içindeki hatayı diğer except'ler yakalar sandım.
+    DENEY:   except ValueError içinde prit(...) yazdım -> program çöktü.
+    DOĞRUSU: except blokları SADECE try bloğunu korur.
+             Traceback: "During handling of the above exception,
+             another exception occurred" = zincirleme hata.
+
+23) NameError için "Sözdizimi Hatası" mesajı yazdım.
+    DOĞRUSU: SyntaxError -> kod hiç çalışmaz (yazım bozuk).
+             NameError   -> kod çalışır, tanımsız isme rastlar (exception).
+             NameError yakalanmaz, kod düzeltilir.

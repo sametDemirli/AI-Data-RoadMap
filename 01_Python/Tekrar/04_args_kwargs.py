@@ -16,6 +16,7 @@ def musteri_bilgisi(**bilgiler):
 def ekle(x, liste=[]):
     liste.append(x)
     return liste
+
 def dogru_ekle(x,liste=None):
     if liste==None:# çalışıyor ama doğru kullanım liste is None olmalıydı
         liste=[]
