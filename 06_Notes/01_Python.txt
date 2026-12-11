@@ -1,0 +1,464 @@
+PYTHON NOTLARI - MÜLAKAT ODAKLI
+================================
+İşaretler:
+  [★] = Mülakatta sorulma ihtimali yüksek, mutlaka bil.
+  [○] = Bilmek iyi olur, "duydum, şu işe yarar" diyebilmen yeter.
+  İşaretsiz = Temel bilgi, kod okurken lazım.
+
+
+------------------------------------------------------------
+1. PYTHON NEDİR? (Kavramsal)
+------------------------------------------------------------
+[★] Python yorumlanan (interpreted) bir dildir: kod satır satır çalıştırılır,
+    C++ gibi önce derlenip (compile) .exe üretilmez.
+[★] Dinamik tipli (dynamically typed): değişkenin tipini yazmayız,
+    Python değere bakarak kendisi anlar.
+        x = 5        -> int
+        x = "Ali"    -> artık str (aynı değişken, tip değişebilir)
+    C++'ta: int x = 5;  (tip baştan yazılır, değişmez = statik tip)
+[★] Veri işlerinde neden Python? Okunabilir, öğrenmesi kolay ve
+    NumPy, Pandas, Scikit-learn gibi güçlü kütüphaneleri var.
+[○] PEP 8: Python'un resmi kod yazım stili kuralları
+    (değişken adları küçük_harf_alt_çizgi, girinti 4 boşluk).
+
+
+------------------------------------------------------------
+2. VERİ TİPLERİ VE DÖNÜŞÜM
+------------------------------------------------------------
+  int     -> tam sayı             5, -3
+  float   -> ondalıklı sayı       3.14
+  str     -> metin                "Ali"
+  bool    -> mantıksal            True / False
+  None    -> "değer yok"          (SQL'deki NULL'a benzer)
+
+Tip öğrenme:   type(x)
+Tip dönüşümü (type conversion):
+  int("5")      -> 5
+  float("3.5")  -> 3.5
+  str(10)       -> "10"
+  int("abc")    -> ValueError hatası
+  input() her zaman str döndürür! Sayı için: int(input())
+
+[★] Mutable / Immutable (değiştirilebilir / değiştirilemez):
+  Immutable: int, float, str, bool, tuple
+  Mutable:   list, dict, set
+  Örnek: s = "Ali"; s[0] = "B"  -> HATA (str değiştirilemez)
+
+
+------------------------------------------------------------
+3. OPERATÖRLER
+------------------------------------------------------------
+Aritmetik:
+  +  -  *  /     -> 7 / 2  = 3.5   (her zaman float)
+  //             -> 7 // 2 = 3     (tam bölme)
+  %              -> 7 % 2  = 1     (kalan, mod)
+  **             -> 2 ** 3 = 8     (üs)
+
+Karşılaştırma:  ==  !=  >  <  >=  <=
+Mantıksal:      and  or  not        (C++'taki && || ! yerine)
+Üyelik:         in / not in         -> "a" in "Ali" -> False (büyük-küçük harf!)
+
+[★] == ile is farkı:
+  ==  -> değerler eşit mi?
+  is  -> aynı nesne mi? (bellekte aynı yer)
+  a = [1, 2]; b = [1, 2]
+  a == b   -> True   (değerler aynı)
+  a is b   -> False  (iki ayrı liste)
+  Kural: None kontrolünde "is" kullanılır -> if x is None:
+
+
+------------------------------------------------------------
+4. STRING (METİN) İŞLEMLERİ
+------------------------------------------------------------
+  s = "Veri Analizi"
+  len(s)              -> 12
+  s.upper()           -> "VERİ ANALİZİ"
+  s.lower()           -> "veri analizi"
+  s.strip()           -> baştaki/sondaki boşlukları siler
+  s.split(" ")        -> ["Veri", "Analizi"]   (metni listeye böler)
+  "-".join(["a","b"]) -> "a-b"                 (listeyi metne birleştirir)
+  s.replace("Veri", "Data") -> "Data Analizi"
+  s.startswith("V")   -> True
+
+[★] f-string (biçimlendirme):
+  ad = "Ali"; bakiye = 1500
+  print(f"{ad} adlı müşterinin bakiyesi {bakiye} TL")
+
+Veri temizlemede strip, lower, replace, split çok kullanılır
+(Pandas'taki .str.strip(), .str.lower() de aynı mantık).
+
+
+------------------------------------------------------------
+5. KOŞULLAR
+------------------------------------------------------------
+  if bakiye < 0:
+      print("Borçlu")
+  elif bakiye == 0:
+      print("Bakiye yok")
+  else:
+      print("Alacaklı")
+
+Girinti (indentation) zorunludur; C++'taki { } yerine girinti kullanılır.
+
+[★] Truthy / Falsy: Şunlar if içinde False sayılır:
+  0, 0.0, "" (boş metin), [] (boş liste), {} (boş sözlük), None, False
+  Geri kalan her şey True sayılır.
+  if liste:  -> "liste boş değilse" demektir.
+
+
+------------------------------------------------------------
+6. DÖNGÜLER
+------------------------------------------------------------
+  for i in range(5):        -> 0, 1, 2, 3, 4
+  range(2, 10, 2)           -> 2, 4, 6, 8   (başla, bitiş HARİÇ, adım)
+
+  while sayac < 10:
+      sayac += 1
+
+  break     -> döngüden tamamen çık
+  continue  -> bu adımı atla, sonrakine geç
+
+[★] enumerate: hem sıra numarası hem eleman
+  for i, ad in enumerate(["Ali", "Ayse"]):
+      print(i, ad)          -> 0 Ali / 1 Ayse
+
+[○] zip: iki listeyi eşleştirerek gezer
+  for ad, bakiye in zip(adlar, bakiyeler):
+      print(ad, bakiye)
+
+
+------------------------------------------------------------
+7. VERİ YAPILARI (EN ÖNEMLİ BÖLÜM)
+------------------------------------------------------------
+Yapı    Yazılış        Sıralı mı?  Değişir mi?  Tekrar?   Kullanım
+------  -------------  ----------  -----------  --------  ----------------------
+list    [1, 2, 3]      Evet        Evet         Olur      Genel amaçlı dizi
+tuple   (1, 2, 3)      Evet        Hayır        Olur      Değişmemesi gereken veri
+set     {1, 2, 3}      Hayır       Evet         OLMAZ     Tekrarları silme
+dict    {"a": 1}       Evet*       Evet         Anahtar   Anahtar-değer eşleme
+                                                olmaz
+(* Python 3.7'den beri sözlük eklenme sırasını korur.)
+
+[★] Liste ile tuple farkı:
+    Liste değiştirilebilir, tuple değiştirilemez. Tuple daha hafiftir;
+    değişmemesi gereken veride (koordinat, sabit ayarlar) kullanılır.
+
+[★] Set ne işe yarar?
+    Tekrarlanan değerleri atar: set([1, 1, 2]) -> {1, 2}
+    Veri temizlemede "benzersiz değerler" için kullanılır
+    (SQL'deki DISTINCT, Pandas'taki unique() ile aynı fikir).
+
+--- LİSTE ---
+  liste = [10, 20, 30]
+  liste.append(40)      -> sona ekle
+  liste.insert(0, 5)    -> 0. sıraya ekle
+  liste.remove(20)      -> 20 değerini sil
+  liste.pop()           -> son elemanı çıkar ve döndür
+  len(liste), sum(liste), min(liste), max(liste)
+
+--- SÖZLÜK (dict) ---
+  m = {"Ali": 1500, "Ayse": -200}
+  m["Ali"]              -> 1500
+  m["Can"]              -> KeyError (anahtar yok)
+  m.get("Can", 0)       -> 0 (yoksa varsayılanı döndürür, hata vermez) [★]
+  m["Can"] = 0          -> ekle veya güncelle
+  m.keys()              -> sadece anahtarlar
+  m.values()            -> sadece değerler
+  m.items()             -> (anahtar, değer) çiftleri
+  for x in m:                -> anahtarlar gelir
+  for a, b in m.items():     -> çift ikiye bölünür (tuple unpacking)
+  for x in m.items():        -> çiftin tamamı x'e girer; x[0] anahtar, x[1] değer
+
+[★] Kopyalama tuzağı (referans):
+  a = [1, 2]
+  b = a            -> KOPYA DEĞİL, aynı listeye ikinci isim
+  b.append(3)
+  print(a)         -> [1, 2, 3]  (a da değişti!)
+  Doğrusu:  b = a.copy()   veya   b = list(a)
+  (Pandas'ta da aynı tuzak var: df2 = df.copy() kullanılır.)
+
+
+------------------------------------------------------------
+8. İNDEKSLEME VE SLICING (DİLİMLEME)
+------------------------------------------------------------
+  liste = [10, 20, 30, 40, 50]
+  liste[0]      -> 10        (ilk eleman, indeks 0'dan başlar)
+  liste[-1]     -> 50        (son eleman, negatif indeks sondan sayar)
+  liste[1:3]    -> [20, 30]  (1 dahil, 3 HARİÇ)
+  liste[:2]     -> [10, 20]  (baştan 2'ye kadar)
+  liste[2:]     -> [30, 40, 50]
+  liste[::2]    -> [10, 30, 50]  (ikişer atla)
+  liste[::-1]   -> [50, 40, 30, 20, 10]  (ters çevir) [★]
+
+  Kalıp: [başlangıç : bitiş : adım]  -> bitiş her zaman HARİÇ.
+  Aynı kural string, tuple, NumPy dizisi ve Pandas iloc için de geçerli.
+
+
+------------------------------------------------------------
+9. COMPREHENSION (TEK SATIRDA LİSTE ÜRETME) [★]
+------------------------------------------------------------
+Uzun yol:
+  pozitif = []
+  for b in bakiyeler:
+      if b > 0:
+          pozitif.append(b)
+
+Kısa yol (list comprehension):
+  pozitif = [b for b in bakiyeler if b > 0]
+
+Okuma sırası: "bakiyeler içindeki her b için, b > 0 ise, b'yi al"
+
+Dönüştürme:   kareler = [x ** 2 for x in range(5)]  -> [0, 1, 4, 9, 16]
+Dict versiyonu: {ad: b * 2 for ad, b in m.items()}
+
+Kod okurken çok karşına çıkar; mülakatta "bunu döngüyle yaz" veya
+"bu satır ne yapıyor" diye sorulabilir.
+
+
+------------------------------------------------------------
+10. FONKSİYONLAR
+------------------------------------------------------------
+  def faiz_hesapla(tutar, oran=0.05):     -> oran'ın varsayılan değeri var
+      return tutar * oran
+
+  faiz_hesapla(1000)          -> 50.0
+  faiz_hesapla(1000, 0.10)    -> 100.0
+  faiz_hesapla(tutar=1000)    -> isimle çağırma (keyword argument)
+
+  return yoksa fonksiyon None döndürür.
+
+[★] *args ve **kwargs:
+  def topla(*args):           -> istediğin kadar konumsal argüman (tuple olarak gelir)
+      return sum(args)
+  topla(1, 2, 3)  -> 6
+
+  def bilgi(**kwargs):        -> istediğin kadar isimli argüman (dict olarak gelir)
+      print(kwargs)
+  bilgi(ad="Ali", yas=25)  -> {'ad': 'Ali', 'yas': 25}
+
+[★] Lambda (isimsiz, tek satırlık fonksiyon):
+  kare = lambda x: x ** 2
+  kare(4) -> 16
+  Pandas'ta sık görülür: df["Bakiye"].apply(lambda x: x * 1.05)
+
+[○] map ve filter:
+  list(map(lambda x: x * 2, [1, 2, 3]))      -> [2, 4, 6]
+  list(filter(lambda x: x > 0, [-1, 2, 3]))  -> [2, 3]
+  (Genelde comprehension daha okunaklı kabul edilir.)
+
+[★] Kapsam (scope): Fonksiyon içinde tanımlanan değişken dışarıda yoktur
+    (local). Dışarıdaki değişken fonksiyonda okunabilir (global).
+
+[★] Değiştirilebilir varsayılan argüman tuzağı:
+  def ekle(x, liste=[]):
+      liste.append(x)
+      return liste
+  ekle(1) -> [1]
+  ekle(2) -> [1, 2]   (!) Liste çağrılar arasında paylaşılıyor.
+  Doğrusu:
+  def ekle(x, liste=None):
+      if liste is None:
+          liste = []
+      liste.append(x)
+      return liste
+
+
+------------------------------------------------------------
+11. HATA YÖNETİMİ (EXCEPTION HANDLING) [★]
+------------------------------------------------------------
+  try:
+      sonuc = 10 / int(girdi)
+  except ZeroDivisionError:
+      print("Sıfıra bölünemez")
+  except ValueError:
+      print("Sayı girmelisin")
+  else:
+      print("Hata yok:", sonuc)     -> sadece hata OLMAZSA çalışır
+  finally:
+      print("Her durumda çalışır")  -> bağlantı kapatma gibi işler
+
+  Bilinçli hata fırlatma:  raise ValueError("Bakiye negatif olamaz")
+
+Sık hatalar:
+  TypeError         -> yanlış tip: "5" + 3
+  ValueError        -> tip doğru, değer yanlış: int("abc")
+  KeyError          -> sözlükte olmayan anahtar
+  IndexError        -> listede olmayan indeks
+  ZeroDivisionError -> sıfıra bölme
+  NameError         -> tanımlanmamış değişken
+  AttributeError    -> nesnede olmayan metot: [1,2].upper()
+
+
+
+------------------------------------------------------------
+12. DOSYA İŞLEMLERİ
+------------------------------------------------------------
+[★] with open (context manager):
+  with open("veri.txt", "r", encoding="utf-8") as f:
+      icerik = f.read()
+  -> "with" bloğu bitince dosya otomatik kapanır, hata olsa bile.
+
+  Modlar: "r" oku, "w" yaz (üzerine yazar!), "a" sona ekle
+  Pratikte CSV'ler için Pandas kullanılır: pd.read_csv("veri.csv")
+
+
+------------------------------------------------------------
+13. MODÜL, PAKET, SANAL ORTAM
+------------------------------------------------------------
+  import numpy as np
+  from math import sqrt
+  pip install pandas        -> paket kurma
+
+[★] Sanal ortam (virtual environment, .venv):
+  Her projenin kendi paket sürümlerini ayrı tutar. Böylece A projesindeki
+  Pandas sürümü B projesini bozmaz.
+  python -m venv .venv
+  requirements.txt -> projenin ihtiyaç duyduğu paketlerin listesi
+  pip install -r requirements.txt
+  (Kulüp projendeki run.bat tam olarak bunu yapıyor.)
+
+[○] if __name__ == "__main__":
+  Dosya doğrudan çalıştırılırsa bu blok çalışır; başka dosyadan
+  import edilirse çalışmaz.
+
+
+------------------------------------------------------------
+14. OOP - NESNE YÖNELİMLİ PROGRAMLAMA [★]
+------------------------------------------------------------
+Class (sınıf)   = kalıp / şablon       (örn. "Hesap" kavramı)
+Object (nesne)  = kalıptan üretilen    (örn. Ali'nin hesabı)
+
+  class Hesap:
+      def __init__(self, sahip, bakiye=0):    -> constructor (yapıcı)
+          self.sahip = sahip                   -> attribute (özellik)
+          self.bakiye = bakiye
+
+      def para_yatir(self, tutar):            -> method (metot)
+          self.bakiye += tutar
+
+      def __str__(self):                       -> print edilince ne yazsın
+          return f"{self.sahip}: {self.bakiye} TL"
+
+  h = Hesap("Ali", 1000)
+  h.para_yatir(500)
+  print(h)        -> Ali: 1500 TL
+
+  self -> "bu nesnenin kendisi" demek. C++'taki this'e karşılık gelir.
+  __init__ -> nesne oluşturulurken otomatik çalışır.
+
+OOP'nin 4 temel ilkesi (4 pillars) [★ çok klasik soru]:
+
+1) Encapsulation (kapsülleme): Veriyi ve onu işleyen metotları bir sınıfta
+   toplamak ve veriye doğrudan erişimi kısıtlamak.
+     self.__bakiye = 0   -> iki alt çizgi = dışarıdan doğrudan erişilmesin
+     Bakiye sadece para_yatir / para_cek metotlarıyla değişsin.
+
+2) Inheritance (kalıtım): Bir sınıfın başka bir sınıfın özelliklerini
+   miras alması.
+     class VadeliHesap(Hesap):
+         def __init__(self, sahip, bakiye, faiz):
+             super().__init__(sahip, bakiye)   -> üst sınıfın constructor'ı
+             self.faiz = faiz
+
+3) Polymorphism (çok biçimlilik): Aynı isimli metodun farklı sınıflarda
+   farklı çalışması.
+     Hesap.aylik_ucret() -> 10 TL döner
+     VadeliHesap.aylik_ucret() -> 0 TL döner (metot ezildi = override)
+
+4) Abstraction (soyutlama): Karmaşık detayları gizleyip sadece gerekli
+   arayüzü göstermek. Kullanıcı para_cek() çağırır; içerdeki kontrolleri
+   bilmesi gerekmez.
+
+LinkedList projenden örnek:
+  class Node:
+      def __init__(self, data):
+          self.data = data     -> düğümün değeri
+          self.next = None     -> sonraki düğüme işaret (başta yok)
+
+
+------------------------------------------------------------
+15. FAYDALI YERLEŞİK FONKSİYONLAR
+------------------------------------------------------------
+  len, sum, min, max, abs, round(3.456, 2) -> 3.46
+  any([False, True])  -> True   (en az biri True mu?)
+  all([True, True])   -> True   (hepsi True mu?)
+
+[★] sort() ile sorted() farkı:
+  liste.sort()      -> listeyi YERİNDE sıralar, None döndürür
+  sorted(liste)     -> YENİ sıralı liste döndürür, orijinal değişmez
+  sorted(liste, reverse=True)           -> büyükten küçüğe
+  sorted(musteriler, key=lambda m: m[1]) -> 2. elemana göre sırala
+  (Pandas'ta da inplace kavramı var.)
+
+
+------------------------------------------------------------
+16. İLERİ KAVRAMLAR (Duymuş olman yeter) [○]
+------------------------------------------------------------
+Generator (üreteç) ve yield:
+  Tüm değerleri bellekte tutmak yerine her seferinde birini üretir.
+  Çok büyük verilerde bellek tasarrufu sağlar.
+    def sayilar(n):
+        for i in range(n):
+            yield i
+  Generator expression: (x ** 2 for x in range(10**9))  -> bellek dolmaz
+
+Decorator (süsleyici): Bir fonksiyonu değiştirmeden ona ek davranış ekler.
+  @app.get("/etkinlikler")  -> Kulüp projendeki FastAPI'de bu kullanılıyor:
+  fonksiyonu bir web adresine bağlıyor.
+
+GIL: Python aynı anda tek bir thread'de Python kodu çalıştırır;
+  bu yüzden CPU-yoğun işlerde çoklu thread sınırlı fayda sağlar.
+
+Big-O (zaman karmaşıklığı) [★ veri yapıları sorusuyla gelir]:
+  liste'de "x in liste"   -> O(n)  (tek tek bakar)
+  set/dict'te "x in s"    -> O(1)  (doğrudan bulur, hash tablosu)
+  Sonuç: Çok sayıda arama yapılacaksa liste yerine set/dict kullan.
+
+
+------------------------------------------------------------
+17. HIZLI MÜLAKAT SORULARI VE KISA CEVAPLARI
+------------------------------------------------------------
+S: Liste ile tuple farkı?
+C: Liste değiştirilebilir, tuple değiştirilemez.
+
+S: Liste ile set farkı?
+C: Set sırasızdır ve tekrar içermez; aramada çok daha hızlıdır (O(1)).
+
+S: == ile is farkı?
+C: == değeri, is aynı nesne olup olmadığını karşılaştırır.
+
+S: Mutable / immutable örnek ver.
+C: Mutable: list, dict, set. Immutable: int, str, tuple.
+
+S: *args ve **kwargs nedir?
+C: Belirsiz sayıda argüman almak için; args tuple, kwargs dict olarak gelir.
+
+S: Lambda nedir, nerede kullanılır?
+C: Tek satırlık isimsiz fonksiyon; sort'ta key, Pandas'ta apply ile kullanılır.
+
+S: List comprehension nedir?
+C: Döngü + koşulla liste üretmenin tek satırlık, okunaklı yolu.
+
+S: try / except / finally ne işe yarar?
+C: Hatayı yakalayıp programın çökmesini önler; finally her durumda çalışır.
+
+S: OOP'nin 4 ilkesi?
+C: Encapsulation, Inheritance, Polymorphism, Abstraction.
+
+S: self nedir?
+C: Metodun çağrıldığı nesnenin kendisi.
+
+S: __init__ nedir?
+C: Nesne oluşturulurken otomatik çalışan yapıcı (constructor) metot.
+
+S: sort() ile sorted() farkı?
+C: sort yerinde sıralar ve None döndürür; sorted yeni liste döndürür.
+
+S: Sanal ortam neden kullanılır?
+C: Projelerin paket sürümlerini birbirinden ayırmak için.
+
+S: b = a ile b = a.copy() farkı?
+C: İlki aynı listeye ikinci isim verir; ikincisi bağımsız kopya oluşturur.
+
+S: Python neden veri biliminde popüler?
+C: Okunabilir ve NumPy, Pandas, Scikit-learn gibi güçlü kütüphaneleri var.
