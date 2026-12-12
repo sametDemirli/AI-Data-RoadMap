@@ -12,6 +12,9 @@
 # Beklenmeyen hata: atributeerror diye tahmin ediyorum
 #tahmin yanlış attribute error nesnede olayan özellik istendiğinde ortaya çıkar
 #burada type error var
+#print(ali) zannımca ekrana objenin bellek adresini yazdırır
+#belki yanına özelliklerini de 
+# erişebildiği metotları değişkenleri vs yazdırabilir tahminim bu yönde
 
 class Hesap:
     def __init__(self,sahip,bakiye):
@@ -63,3 +66,5 @@ except Exception as e:
     print("Beklenmeyen hata: ",type(e).__name__,e)
 finally:
     print("İşlem sonlandı.")
+
+print(ali)
