@@ -147,3 +147,30 @@ HATA YÖNETİMİ
     DOĞRUSU: SyntaxError -> kod hiç çalışmaz (yazım bozuk).
              NameError   -> kod çalışır, tanımsız isme rastlar (exception).
              NameError yakalanmaz, kod düzeltilir.
+
+------------------------------------------------------------
+DOSYA İŞLEMLERİ
+------------------------------------------------------------
+24) satir.strip.split(",") yazdım -> AttributeError
+    NEDEN:   strip parantezsiz = metodun KENDİSİ (fonksiyon nesnesi),
+             çalıştırılmamış. Fonksiyonun split diye özelliği yok.
+    DOĞRUSU: satir.strip().split(",")   -> parantez = "çalıştır"
+             Soldan sağa okunur: önce temizle, sonra böl (method chaining)
+
+25) Dosyadan okunan tutarın int olacağını tahmin ettim.
+    GERÇEK:  Dosyadan okunan HER ŞEY str'dir (input() gibi).
+    DOĞRUSU: Hesaplamadan önce int(tutar) ile çevir.
+
+26) int(tutar) yazınca tutar kalıcı olarak sayı oldu sandım.
+    SONUÇ:   Sonraki satırda yine TypeError: 'int' and 'str'
+    DOĞRUSU: int() yeni değer döndürür, orijinali değiştirmez.
+             Bir kez çevir ve geri ata: tutar = int(tutar)
+
+27) Aynı dosyada ikinci for döngüsü hiç çalışmadı, sonuç 0 çıktı.
+    NEDEN:   İlk döngü okuma imlecini dosyanın sonuna götürdü.
+             Hata mesajı YOK, sessizce yanlış sonuç.
+    DOĞRUSU: Tek döngüde hepsini hesapla (veya f.seek(0) ile başa sar).
+
+28) Yorumda "int + str birleştirme yapar" yazdım.
+    GERÇEK:  "5" + "3" -> "53" (ikisi de str: birleştirme)
+             0 + "500" -> TypeError (farklı tipler)
