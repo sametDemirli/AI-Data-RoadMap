@@ -1,0 +1,92 @@
+PYTHON - MÜLAKAT CEVAPLARIM
+===========================
+Çalışırken birlikte netleştirdiğimiz, mülakatta söyleyebileceğim cevaplar.
+Her cevap 1-2 cümle. Ezberleme, anlayarak kendi cümlelerinle söyle.
+
+
+------------------------------------------------------------
+TEMEL KAVRAMLAR
+------------------------------------------------------------
+S: Mutable ve immutable ne demek?
+C: Mutable nesnenin içeriği yerinde değiştirilebilir (list, dict, set).
+   Immutable nesne değiştirilemez, "değiştirince" yeni nesne oluşur
+   (int, str, tuple).
+
+S: b = a ile b = a.copy() farkı nedir?
+C: b = a aynı listeye ikinci bir isim verir; birinde yapılan değişiklik
+   diğerinde de görünür. a.copy() bağımsız yeni bir liste oluşturur.
+
+S: == ile is farkı nedir?
+C: == değerlerin eşit olup olmadığına, is iki değişkenin bellekte aynı
+   nesne olup olmadığına bakar. None kontrolünde is kullanılır.
+
+
+------------------------------------------------------------
+FONKSİYONLAR
+------------------------------------------------------------
+S: return ile print farkı nedir?
+C: print değeri sadece ekrana yazar, değer kaybolur. return değeri
+   fonksiyonu çağıran yere geri verir. return yoksa fonksiyon None döner.
+
+S: Değiştirilebilir varsayılan argüman tuzağı nedir?
+C: def f(x, liste=[]) yazılırsa liste sadece tanımda bir kez oluşur ve
+   tüm çağrılar aynı listeyi paylaşır. Doğrusu liste=None verip
+   fonksiyonun içinde yeni liste oluşturmaktır.
+
+S: *args ve **kwargs nedir?
+C: Belirsiz sayıda argüman almak için kullanılır. *args sıralı
+   argümanları tuple, **kwargs isimli argümanları dict olarak toplar.
+
+
+------------------------------------------------------------
+HATA YÖNETİMİ
+------------------------------------------------------------
+S: Neden çıplak except: kullanılmaz?
+C: Her hatayı yakalar; kendi kod hatalarımı (NameError gibi) ve Ctrl+C'yi
+   bile yutar, hatayı bulmak zorlaşır. Beklenen hatalar ismiyle yakalanır;
+   genel yakalama gerekiyorsa except Exception as e ile hata gösterilir.
+
+S: finally ne işe yarar?
+C: Hata olsa da olmasa da çalışır. Dosya veya veritabanı bağlantısını
+   kapatmak gibi temizlik işleri için kullanılır.
+
+S: raise ne işe yarar?
+C: İş kuralı ihlalinde kendi hatamı fırlatırım (örn. yetersiz bakiye).
+   Hatayı fırlatan fonksiyon, nasıl gösterileceğine ise çağıran program
+   karar verir. SQL'deki THROW'un karşılığıdır.
+
+
+------------------------------------------------------------
+DOSYA İŞLEMLERİ
+------------------------------------------------------------
+S: Dosya açarken neden with kullanılır?
+C: Blok bitince dosya otomatik kapanır, hata çıksa bile. Yani try/finally
+   ile kapatma işinin hazır paketlenmiş hâlidir.
+
+S: Dosyadan okunan sayılar neden hesaplamada hata verir?
+C: Dosyadan okunan her şey str'dir. Hesaplamadan önce int() veya float()
+   ile çevrilmesi gerekir. Pandas read_csv tipleri otomatik tahmin eder
+   ama yanlış tahmin edebilir; bu yüzden tipler kontrol edilir.
+
+
+------------------------------------------------------------
+MODÜLLER VE SANAL ORTAM
+------------------------------------------------------------
+S: import edilen bir dosyada ne çalışır?
+C: Dosyanın tamamı baştan sona çalışır, from ... import ile sadece bir
+   fonksiyon alınsa bile. def'ler sadece tanımlanır, dışarıdaki kod çalışır.
+
+S: if __name__ == "__main__": ne işe yarar?
+C: Dosya doğrudan çalıştırılınca __name__ "__main__" olur, import edilince
+   dosyanın adı olur. Bu sayede test veya ana program kodu, dosya başka
+   yerden import edildiğinde çalışmaz.
+
+S: Sanal ortam neden kullanılır?
+C: Her projenin paketlerini ve SÜRÜMLERİNİ birbirinden ayırmak için.
+   Böylece bir projede yaptığım güncelleme diğer projeyi bozmaz.
+
+S: requirements.txt ne işe yarar? Neden .venv GitHub'a konmaz?
+C: .venv hem büyük hem de oluşturulduğu bilgisayara özeldir. Bu yüzden
+   rafın kendisini değil, requirements.txt ile listesini paylaşırız.
+   Projeyi indiren kişi pip install -r requirements.txt ile aynı paketleri
+   aynı sürümlerle kurar.
